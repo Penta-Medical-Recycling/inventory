@@ -1,5 +1,5 @@
-// Reads ALLOWED_ORIGINS (comma-separated). Handles quotes, whitespace, and trailing "/",
-// which are common mistakes that previously caused origin mismatches.
+// Lee ALLOWED_ORIGINS (separados por coma). Tolera comillas, espacios y "/" final,
+// que son errores típicos y hacían que el origen "no coincidiera".
 function parseAllowedOrigins(value) {
   return (value || "")
     .split(",")
@@ -7,15 +7,15 @@ function parseAllowedOrigins(value) {
     .filter(Boolean);
 }
 
-// Returns CORS headers based on the origin making the request.
-// An origin is only allowed if it is included in the ALLOWED_ORIGINS list.
+// Devuelve los headers CORS según el origen que hace la petición.
+// Solo se permite el origen si está en la lista ALLOWED_ORIGINS.
 export function getCorsHeaders(request, env) {
   const allowed = parseAllowedOrigins(env.ALLOWED_ORIGINS);
   const origin = request.headers.get("Origin");
 
   const headers = {
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    // Returns the headers requested by the browser during the preflight request.
+    // Se devuelven los headers que pide el navegador en el preflight.
     "Access-Control-Allow-Headers":
       request.headers.get("Access-Control-Request-Headers") || "Content-Type",
     "Access-Control-Max-Age": "86400",
@@ -29,7 +29,7 @@ export function getCorsHeaders(request, env) {
   return headers;
 }
 
-// Copies a response and adds the CORS headers to it.
+// Copia una respuesta agregándole los headers CORS.
 export function withCors(response, corsHeaders) {
   const headers = new Headers(response.headers);
   for (const [key, value] of Object.entries(corsHeaders)) {

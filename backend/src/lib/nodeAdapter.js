@@ -1,7 +1,7 @@
-// Bridge between a Node-style handler (req, res) and the app, which uses
-// standard Request/Response objects. Used by api/index.js (Vercel) and dev/server.js (local).
+// Puente entre un handler estilo Node (req, res) y la app, que trabaja con
+// Request/Response estándar. Lo usan api/index.js (Vercel) y dev/server.js (local).
 
-// Vercel already parses the request body into req.body; on the local server, the stream must be read manually.
+// Vercel ya trae el body parseado en req.body; en el servidor local hay que leer el stream.
 async function readBody(req) {
   if (req.body !== undefined && req.body !== null) {
     if (typeof req.body === "string" || Buffer.isBuffer(req.body)) return req.body;
@@ -16,7 +16,7 @@ export function createNodeHandler(app, getEnv) {
   return async function handler(req, res) {
     try {
       const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
-      url.searchParams.delete("...path"); 
+      url.searchParams.delete("...path"); // parámetro interno que a veces añade Vercel
 
       const headers = new Headers();
       for (const [name, value] of Object.entries(req.headers)) {
@@ -37,7 +37,7 @@ export function createNodeHandler(app, getEnv) {
       response.headers.forEach((value, name) => res.setHeader(name, value));
       res.end(Buffer.from(await response.arrayBuffer()));
     } catch (error) {
-      // app.fetch already handles its own errors; this only handles errors thrown by the adapter.
+      // app.fetch ya captura sus propios errores; esto solo cubre fallos del adaptador.
       console.error("Adapter error:", error);
       res.statusCode = 500;
       res.setHeader("Content-Type", "application/json");
@@ -46,7 +46,7 @@ export function createNodeHandler(app, getEnv) {
   };
 }
 
-// Environment variables read by the backend.
+// Variables de entorno que lee el backend.
 export const readEnv = () => ({
   AIRTABLE_API_URL: process.env.AIRTABLE_API_URL,
   AIRTABLE_BASE_ID: process.env.AIRTABLE_BASE_ID,

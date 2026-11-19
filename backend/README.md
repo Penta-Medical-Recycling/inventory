@@ -1,25 +1,21 @@
-# Inventory Backend (Vercel)
+# Inventory backend (Vercel)
 
-API located at `/api/*` and connected to Airtable. A single function (`api/index.js`) + `vercel.json` that routes `/api/*` requests to it; the routes are defined in `src/index.js`.
+API en `/api/*` sobre Airtable. Una sola función (`api/index.js`) + `vercel.json` que enruta `/api/*` hacia ella; las rutas viven en `src/index.js`.
 
-```text
-api/index.js        Vercel entry point
-dev/server.js       Local server (same routes, without Vercel)
-src/index.js        Router + CORS + error handling
-src/routes/         One file per endpoint
-src/lib/            Airtable, CORS, formulas, validation, adapter
-test/               Vitest
+```
+api/index.js        entrada de Vercel
+dev/server.js       servidor local (mismas rutas, sin Vercel)
+src/index.js        router + CORS + manejo de errores
+src/routes/         un archivo por endpoint
+src/lib/            airtable, cors, fórmulas, validación, adaptador
+test/               vitest
 ```
 
-## Local Setup
-
-1. Run `npm install`.
-2. Copy `.env.example` to `.env.local` and fill in the required values.
-3. Run `npm run dev` → [http://localhost:3000](http://localhost:3000).
-4. Run `npm test`.
+## Local
+1. `npm install`
+2. Copia `.env.example` a `.env.local` y rellénalo.
+3. `npm run dev` -> http://localhost:3000
+4. `npm test`
 
 ## CORS
-
-`ALLOWED_ORIGINS` must contain the exact frontend origin (the one displayed in your browser's address bar: http/https + host + port). `localhost` and `127.0.0.1` are considered different origins.
-
-Changing this variable in Vercel requires a new deployment (redeploy).
+`ALLOWED_ORIGINS` debe contener el origen exacto del frontend (el que ves en la barra del navegador: http/https + host + puerto). `localhost` y `127.0.0.1` cuentan como orígenes distintos. Cambiar la variable en Vercel requiere un redeploy.

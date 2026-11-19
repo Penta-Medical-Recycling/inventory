@@ -1,4 +1,4 @@
-// Uniform responses across all the endpoints
+// Respuestas uniformes para todos los endpoints.
 
 export function json(body, { status = 200, cache = "no-store" } = {}) {
   return new Response(JSON.stringify(body), {
