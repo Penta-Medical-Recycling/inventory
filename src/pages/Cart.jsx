@@ -18,11 +18,6 @@ import {
   DrawerTitle,
 } from "@/components/ui/drawer";
 import {
-  AIRTABLE_API_KEY,
-  AIRTABLE_API_URL,
-  AIRTABLE_BASE_ID,
-} from "../config/airtable";
-import {
   clearCartItems,
   getCartItemKeys,
   getRequestParty,
@@ -206,7 +201,7 @@ const confirmResetCart = () => {
   setCartCount(0);
   Toast({ message: "Cart has been cleared.", type: "is-info" });
   setShowResetModal(false); // close modal
-  navigate("/"); // 🆕 redirect to homepage
+  navigate("/"); //  redirect to homepage
 };
 
 

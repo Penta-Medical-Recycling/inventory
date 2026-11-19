@@ -1,0 +1,14 @@
+{
+  "name": "inventory-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "dev": "node --env-file=.env.local dev/server.js",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "~4.1.0"
+  }
+}

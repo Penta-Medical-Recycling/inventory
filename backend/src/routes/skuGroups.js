@@ -1,4 +1,5 @@
-export const SKU_GROUPS_TABLE = "SKU Groups";
+import { listRecords } from "../lib/airtable.js";
+import { json } from "../lib/responses.js";
 
 const KEY_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -38,10 +39,17 @@ export function normalizeInventoryGroups(records = []) {
     (left, right) => left.title.localeCompare(right.title) || left.key.localeCompare(right.key)
   );
 
+  // A SKU code can belong to only one group: the first group (by title) keeps it.
   const claimedCodes = new Set();
   return candidates.flatMap((group) => {
     const skuCodes = group.skuCodes.filter((code) => !claimedCodes.has(code));
     skuCodes.forEach((code) => claimedCodes.add(code));
     return skuCodes.length ? [{ ...group, skuCodes }] : [];
   });
+}
+
+export async function handleSkuGroups(request, env) {
+  const records = await listRecords(env, "SKU Groups");
+
+  return json(normalizeInventoryGroups(records));
 }

@@ -6,13 +6,14 @@ import { fileURLToPath, URL } from "node:url";
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: "/inventory/",
+  base: "/prueba-prometheus/",
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
   test: {
+    env: { VITE_API_URL: "http://localhost:3000" },
     globals: true,
     environment: "jsdom",
     setupFiles: "./src/test/setup.js",

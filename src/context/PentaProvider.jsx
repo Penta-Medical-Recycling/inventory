@@ -1,14 +1,5 @@
 import { useState, useEffect } from "react";
 import PentaContext from "./PentaContext";
-import {
-  normalizeInventoryGroups,
-  SKU_GROUPS_TABLE,
-} from "../config/inventoryGroups";
-import {
-  AIRTABLE_API_KEY,
-  AIRTABLE_API_URL,
-  AIRTABLE_BASE_ID,
-} from "../config/airtable";
 import { getCartItemKeys } from "../lib/storage";
 import { parseSiteStatusRecords } from "../lib/siteStatus";
 
@@ -239,6 +230,7 @@ function PentaProvider({ children }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [masterInventoryReloadKey]);
 
+<<<<<<< Updated upstream
   function urlCreator(pageSizeOrOptions = 36) {
     const options =
       typeof pageSizeOrOptions === "number"
@@ -253,6 +245,8 @@ function PentaProvider({ children }) {
     const sort = `sort[0][field]=Item ID&sort[0][direction]=asc`;
     const pageSize = `pageSize=${pageSizeValue}`;
     let filterFunction = "filterByFormula=";
+=======
+>>>>>>> Stashed changes
 
     const filters = [
       "{Requests}=BLANK()",

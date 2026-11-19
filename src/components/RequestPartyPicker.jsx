@@ -11,9 +11,13 @@ import {
   ComboboxItem,
   useComboboxAnchor,
 } from "@/components/ui/combobox";
+<<<<<<< Updated upstream
 
 const linkedRecordIds = (value) =>
   Array.isArray(value) ? value : value ? [value] : [];
+=======
+import { getRequestParties } from "../lib/api";
+>>>>>>> Stashed changes
 
 const RequestPartyPicker = ({
   initialParty = null,
@@ -44,10 +48,15 @@ const RequestPartyPicker = ({
       setIsLoading(true);
       setLoadError(false);
       try {
+<<<<<<< Updated upstream
         const [partnerRecords, clinicianRecords] = await Promise.all([
           fetchTableRecordsWithOffset("Partners"),
           fetchTableRecordsWithOffset("Clinicians"),
         ]);
+=======
+        const nextPartners = await getRequestParties("partners");
+        if (!nextPartners) throw new Error("Could not load partners");
+>>>>>>> Stashed changes
         if (cancelled) return;
 
         const nextPartners = partnerRecords
